@@ -1,15 +1,17 @@
-import express from "express"
+import express from "express";
 
-import dotenv from "dotenv"
+import dotenv from "dotenv";
 
-import connectDB from "./config/db.js"
+import { snsClient } from "./config/snsClient.js";
 
-dotenv.config()
+import connectDB from "./config/db.js";
 
-await connectDB()
+dotenv.config();
 
-const app = express()
+await connectDB();
+
+const app = express();
 
 app.listen(process.env.PORT, () => {
-    console.log("Server is running on port 3000")
-})
+  console.log("Server is running on port 3000");
+});
